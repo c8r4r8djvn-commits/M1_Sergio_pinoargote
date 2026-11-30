@@ -10,11 +10,11 @@ acelerar las propuestas visuales iniciales para sus clientes.
 
 ## ✨ Funcionalidades
 
-- [ ] Botón "Generar paleta"
-- [ ] Elegir el tamaño de la paleta: 6, 8 o 9 colores
-- [ ] Elegir el formato del código: HEX o HSL
-- [ ] Mostrar cada color con su código
-- [ ] Aviso (toast) al generar una paleta
+- [x] Botón "Generar paleta"
+- [x] Elegir el tamaño de la paleta: 6, 8 o 9 colores
+- [x] Elegir el formato del código: HEX o HSL
+- [x] Mostrar cada color con su código
+- [x] Aviso (toast) al generar una paleta
 
 
 ## 🛠️ Tecnologías

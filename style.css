@@ -75,3 +75,22 @@ button:hover { background: var(--color-primario-oscuro); }
   outline: 3px solid var(--color-primario);
   outline-offset: 3px;
 }
+
+/* 8. Aviso (toast) flotante abajo en el centro */
+#toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.75rem 1.25rem;
+  background: var(--color-texto);
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--radio);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Cuando el toast no tiene texto, no se muestra */
+#toast:empty {
+  display: none;
+}

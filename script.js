@@ -10,6 +10,9 @@ const selectFormato = document.getElementById("formato");
 // Guardo la lista donde se van a mostrar los colores
 const listaPaleta = document.getElementById("paleta");
 
+// Guardo la caja del aviso (toast) que aparece al generar la paleta
+const toast = document.getElementById("toast");
+
 // Devuelve un número entero al azar entre 0 y 255
 function numeroAleatorio() {
   return Math.floor(Math.random() * 256);
@@ -30,8 +33,8 @@ formulario.addEventListener("submit", function (evento) {
 
   // Repito tantas veces como colores eligió el usuario
   for (let i = 0; i < cantidad; i++) {
-   
-  // Elijo qué tipo de color crear según el formato
+
+    // Elijo qué tipo de color crear según el formato
         let color;
         if (formato === "hsl") {
             color = colorHsl();
@@ -51,6 +54,13 @@ formulario.addEventListener("submit", function (evento) {
     // lo meto dentro de la lista para que aparezca en la pagina
     listaPaleta.appendChild(item);
   }
+  // Muestro el aviso con cuántos colores se generaron
+  toast.textContent = "¡Paleta de " + cantidad + " colores generada!";
+
+  // A los 3 segundos, borro el texto para que el aviso desaparezca
+  setTimeout(function () {
+    toast.textContent = "";
+  }, 3000);
 });
 
 // Convierte un numero de 0 a 255 en dos caracteres hexadecimales
