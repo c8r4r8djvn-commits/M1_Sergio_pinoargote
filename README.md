@@ -32,8 +32,16 @@ acelerar las propuestas visuales iniciales para sus clientes.
 - Cada selector tiene un `<label>` conectado (`for` / `id`).
 - Etiquetas semánticas: `<header>`, `<main>`, `<section>` y `<footer>`.
 - El aviso usa `aria-live="polite"` para que los lectores de pantalla lo lean.
-- [pendiente: contraste del texto y foco visible]
+- El foco del teclado se ve con `:focus-visible` (anillo azul al pulsar Tab).
+- Contraste revisado (WCAG AA): texto 14:1, botón 7.9:1, bordes de controles 4.5:1.
 
+## 🧠 Decisiones técnicas
+
+- **Variables CSS (`:root`):** puse los colores como variables para no repetirlos en cada regla
+- **`box-sizing: border-box`:** con esto el padding no agranda los elementos.
+- **Flexbox en el formulario:** pone los controles en fila y los baja de línea si no caben.
+- **`system-ui` como tipografía:** no descarga nada y se lee bien.
+- **Sin estilos inline:** todo el diseño vive en `style.css`.
 
 
 ## 📁 Estructura del proyecto
