@@ -65,7 +65,7 @@ No hace falta instalar nada.
 
 ### Extras
 - [x] Copiar el código al hacer clic en un color
-- [ ] Bloquear colores
+- [x] Bloquear colores
 - [ ] Guardar paletas en el navegador (localStorage)
 
 

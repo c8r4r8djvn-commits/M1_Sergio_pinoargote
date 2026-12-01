@@ -111,15 +111,16 @@ button:hover { background: var(--color-primario-oscuro); }
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   display: flex;
   align-items: flex-end;
+  justify-content: space-between;
   padding: 0.6rem;
 }
 
 /* Etiqueta blanca con el código: se lee bien sobre cualquier color */
 #paleta button {
   padding: 0.25rem 0.6rem;
-  background: #fff;
+  background: #ffffff;
   color: var(--color-texto);
-  font-size: 0.875rem;
+  font-size: 0.800rem;
   font-weight: 600;
   border-radius: var(--radio);
 }
@@ -127,4 +128,15 @@ button:hover { background: var(--color-primario-oscuro); }
 /* Al pasar el ratón por encima, la etiqueta se oscurece un poco */
 #paleta button:hover {
   background: #e5e7eb; 
+}
+
+/* El candado el el ultimo boton de la tarjeta: va arriba a la derecha */
+#paleta li button:last-child {
+  align-self: flex-start;
+}
+
+/* 10. tarjeta bloqueada: un marco alrededor para que se distinga */
+#paleta li.bloqueado {
+  outline: 4px solid var(--color-texto);
+  outline-offset: -3px;
 }
