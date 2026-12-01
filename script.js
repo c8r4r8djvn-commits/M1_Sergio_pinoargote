@@ -35,7 +35,7 @@ formulario.addEventListener("submit", function (evento) {
   const formato = selectFormato.value;
 
   // Empiezo con la lista de colores vacía
-  let colores = [];
+  colores = [];
 
   // Creo tantos colores como eligió el usuario y los guardo en la lista
   for (let i = 0; i < cantidad; i++) {
