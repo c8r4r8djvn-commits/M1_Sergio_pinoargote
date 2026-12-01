@@ -48,8 +48,12 @@ formulario.addEventListener("submit", function (evento) {
     // Creo un <li> nuevo (todavia no esta en la pagina)
     const item = document.createElement("li");
 
-    // le escribo el codigo del color, por ejemplo "#3fa2c1"
-    item.textContent = color;
+    // Creo una etiqueta para el codigo y le escribo el color, por ejemplo "#3fa2c1"
+    const etiqueta = document.createElement("span");
+    etiqueta.textContent = color;
+
+    // Meto la etiqueta dentro de la tarjeta
+    item.appendChild(etiqueta);
 
     // Pinto el fondo del <li> con ese mismo color
     item.style.backgroundColor = color;
