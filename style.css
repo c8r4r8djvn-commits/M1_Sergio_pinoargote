@@ -71,7 +71,7 @@ button {
 button:hover { background: var(--color-primario-oscuro); }
 
 /* 7. Foco visible (teclado) */
-:focus-visible {
+:focus {
   outline: 3px solid var(--color-primario);
   outline-offset: 3px;
 }

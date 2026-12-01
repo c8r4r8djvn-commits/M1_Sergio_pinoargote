@@ -19,11 +19,6 @@ let temporizadorToast;
 // Aquí guardo los colores de la paleta actual, para recordarlos entre clics
 let colores = [];
 
-// Devuelve un número entero al azar entre 0 y 255
-function numeroAleatorio() {
-  return Math.floor(Math.random() * 256);
-}
-
 // Cuando se envíe el formulario, ejecuto esta función
 formulario.addEventListener("submit", function (evento) {
   evento.preventDefault();
@@ -58,17 +53,24 @@ formulario.addEventListener("submit", function (evento) {
   mostrarAviso("¡Paleta de " + cantidad + " colores generada!");
 });
 
-// Convierte un numero de 0 a 255 en dos caracteres hexadecimales
-function aHex(numero) {
-  return numero.toString(16).padStart(2, "0");
-}
+// Los 16 dígitos que puede tener un color hexadecimal
+const digitosHex = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"];
 
 // Devuelve un color completo, por ejemplo "#3fa2c1"
 function colorHex() {
-  const rojo = numeroAleatorio();
-  const verde = numeroAleatorio();
-  const azul = numeroAleatorio();
-  return "#" + aHex(rojo) + aHex(verde) + aHex(azul);
+  // Empiezo el código con la almohadilla
+  let codigo = "#";
+
+  // Un color HEX tiene 6 dígitos: en cada vuelta elijo uno al azar
+  for (let i = 0; i < 6; i++) {
+    // Posición al azar entre 0 y 15
+    const indice = Math.floor(Math.random() * digitosHex.length);
+
+    // Añado ese dígito al final del código
+    codigo = codigo + digitosHex[indice];
+  }
+
+  return codigo;
 }
 
 // Devuelve un color completo en formato HSL, por ejemplo "hsl(200, 70%, 50%)"
@@ -113,7 +115,7 @@ function pintarPaleta() {
 
     // Creo un boton con el codigo del color, por ejemplo "#3fa2c1"
     const botonCopiar = document.createElement("button");
-    botonCopiar.type = "button";
+    
     botonCopiar.textContent = color;
 
     // para el lector de pantalla: dice que hace el boton, no solo el codigo
