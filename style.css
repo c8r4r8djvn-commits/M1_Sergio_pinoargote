@@ -113,12 +113,18 @@ button:hover { background: var(--color-primario-oscuro); }
   align-items: flex-end;
   padding: 0.6rem;
 }
+
 /* Etiqueta blanca con el código: se lee bien sobre cualquier color */
-#paleta span {
+#paleta button {
   padding: 0.25rem 0.6rem;
   background: #fff;
   color: var(--color-texto);
   font-size: 0.875rem;
   font-weight: 600;
   border-radius: var(--radio);
+}
+
+/* Al pasar el ratón por encima, la etiqueta se oscurece un poco */
+#paleta button:hover {
+  background: #e5e7eb; 
 }

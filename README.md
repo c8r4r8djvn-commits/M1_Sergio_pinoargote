@@ -17,6 +17,7 @@ acelerar las propuestas visuales iniciales para sus clientes.
 - [x] Aviso (toast) al generar una paleta
 
 
+
 ## 🛠️ Tecnologías
 
 - **HTML5** semántico
@@ -63,7 +64,7 @@ acelerar las propuestas visuales iniciales para sus clientes.
 No hace falta instalar nada.
 
 ### Extras
-- [ ] Copiar el código al hacer clic en un color
+- [x] Copiar el código al hacer clic en un color
 - [ ] Bloquear colores
 - [ ] Guardar paletas en el navegador (localStorage)
 
