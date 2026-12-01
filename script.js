@@ -29,22 +29,40 @@ formulario.addEventListener("submit", function (evento) {
   // Leo qué formato eligió: "hex" o "hsl"
   const formato = selectFormato.value;
 
-  // Empiezo con la lista de colores vacía
-  colores = [];
+  // preparo una lista nueva para la paleta que voy a crear
+  const nuevosColores = [];
 
-  // Creo tantos colores como eligió el usuario y los guardo en la lista
+  // Creo tantos colores como elegio el usuario
   for (let i = 0; i < cantidad; i++) {
-    // Elijo qué tipo de color crear según el formato
-    let color;
-    if (formato === "hsl") {
-      color = colorHsl();
-    } else {
-      color = colorHex();
-    }
+    //Miro que color habia antes en esta misma posicion (puede que ninguno)
+    const anterior = colores[i];
 
-    // Lo añado al final de la lista
-    colores.push(color);
+    // Al principio supongo que no hay que conservarlo
+    let conservar = false;
+
+    // Si habia un color en esta posicion, miro si estaba bloqueado
+    if (anterior) {
+      conservar = anterior.bloqueado;
+    }
+    
+    if (conservar) {
+      // Estaba bloqueado: lo paso tal cual a la paleta nueva
+      nuevosColores.push(anterior);
+    } else {
+      // No estaba bloqueado (o no habia): creo un nuevo segun el formato
+      let codigo;
+      if (formato === "hsl") {
+        codigo = colorHsl();
+      } else {
+        codigo = colorHex();
+      }
+
+      // Lo guardo como objeto: su codigo y que empieza sin bloquear
+      nuevosColores.push({ codigo: codigo, bloqueado: false });
+    }
   }
+  // La paleta nueva pasa a ser la paleta actual
+  colores = nuevosColores;
 
   // Pinto en la página los colores que acabo de guardar
   pintarPaleta();
@@ -108,7 +126,7 @@ function pintarPaleta() {
   // Recorro los colores guardados, uno por uno
   for (let i = 0; i < colores.length; i++) {
     //tomo el color de esta posicion
-    const color = colores[i];
+    const color = colores[i].codigo;
 
     // Creo un <li> nuevo (todacia no esta en la pagina)
     const item = document.createElement("li");
