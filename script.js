@@ -13,6 +13,9 @@ const listaPaleta = document.getElementById("paleta");
 // Guardo la caja del aviso (toast) que aparece al generar la paleta
 const toast = document.getElementById("toast");
 
+// Aquí guardo el temporizador del aviso, para poder cancelarlo si hace falta
+let temporizadorToast;
+
 // Devuelve un número entero al azar entre 0 y 255
 function numeroAleatorio() {
   return Math.floor(Math.random() * 256);
@@ -57,8 +60,11 @@ formulario.addEventListener("submit", function (evento) {
   // Muestro el aviso con cuántos colores se generaron
   toast.textContent = "¡Paleta de " + cantidad + " colores generada!";
 
+  // Si había un temporizador de un clic anterior, lo cancelo
+  clearTimeout(temporizadorToast);
+
   // A los 3 segundos, borro el texto para que el aviso desaparezca
-  setTimeout(function () {
+  temporizadorToast = setTimeout(function () {
     toast.textContent = "";
   }, 3000);
 });
