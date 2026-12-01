@@ -44,7 +44,7 @@ formulario.addEventListener("submit", function (evento) {
     if (anterior) {
       conservar = anterior.bloqueado;
     }
-    
+
     if (conservar) {
       // Estaba bloqueado: lo paso tal cual a la paleta nueva
       nuevosColores.push(anterior);
@@ -153,6 +153,33 @@ function pintarPaleta() {
 
     // Meto el boton dentro de la tarjeta
     item.appendChild(botonCopiar);
+
+    // Creo el boton del candado para bloquear o desbloquear este color
+    const botonBloquear = document.createElement("button");
+
+    // Si el color esta bloqueado muestro el candado; si no, abierto
+    if (colores[i].bloqueado) {
+      botonBloquear.textContent = "🔒";
+      botonBloquear.setAttribute("aria-label", "Desbloquear " + color);
+      item.classList.add("bloqueado");
+    } else {
+      botonBloquear.textContent = "🔓";
+      botonBloquear.setAttribute("aria-label", "Bloquear " + color);
+    }
+
+    // Al pulsar el candado, cambio el estado de este color y vuelvo a pintar
+    botonBloquear.addEventListener("click", function() {
+      if (colores[i].bloqueado) {
+        colores[i].bloqueado = false;
+      } else {
+        colores[i].bloqueado = true;
+      }
+      pintarPaleta();
+    });
+
+    // Meto el candado dentro de la tarjeta
+    item.appendChild(botonBloquear);
+
 
     //Pinto el fondo del <li> con el mismo color
     item.style.backgroundColor = color;
