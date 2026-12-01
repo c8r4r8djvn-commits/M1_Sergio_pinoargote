@@ -16,12 +16,15 @@ const toast = document.getElementById("toast");
 // Aquí guardo el temporizador del aviso, para poder cancelarlo si hace falta
 let temporizadorToast;
 
+// Aquí guardo los colores de la paleta actual, para recordarlos entre clics
+let colores = [];
+
 // Devuelve un número entero al azar entre 0 y 255
 function numeroAleatorio() {
   return Math.floor(Math.random() * 256);
 }
 
-// Cuando se envie el formulario, ejecuto esta funcion
+// Cuando se envíe el formulario, ejecuto esta función
 formulario.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
@@ -31,53 +34,27 @@ formulario.addEventListener("submit", function (evento) {
   // Leo qué formato eligió: "hex" o "hsl"
   const formato = selectFormato.value;
 
-  // Vacío la lista para que no se sumen los colores de antes
-  listaPaleta.innerHTML = "";
+  // Empiezo con la lista de colores vacía
+  let colores = [];
 
-  // Repito tantas veces como colores eligió el usuario
+  // Creo tantos colores como eligió el usuario y los guardo en la lista
   for (let i = 0; i < cantidad; i++) {
-
     // Elijo qué tipo de color crear según el formato
-        let color;
-        if (formato === "hsl") {
-            color = colorHsl();
-        } else {
-            color = colorHex();
-        }
+    let color;
+    if (formato === "hsl") {
+      color = colorHsl();
+    } else {
+      color = colorHex();
+    }
 
-    // Creo un <li> nuevo (todavia no esta en la pagina)
-    const item = document.createElement("li");
-
-    // Creo un botón con el código del color, por ejemplo “#3fa2c1"
-    const botonCopiar = document.createElement("button");
-    botonCopiar.type = "button";
-    botonCopiar.textContent = color;
-    
-    // Para el lector de pantalla: dice que hace el boton, no solo el codigo
-    botonCopiar.setAttribute("aria-label", "copiar " + color);
-
-    // Al pulsar el boton, copio el codigpo de color al portapapeles
-    botonCopiar.addEventListener("click", function () {
-      navigator.clipboard.writeText(color)
-      .then(function () {
-        mostrarAviso("¡" +color + " copiado!");
-      })
-      .catch(function () {
-        mostrarAviso("No se pudo copiar el color");
-      });
-    });
-
-    // Meto el boton dentro de la tarjeta
-    item.appendChild(botonCopiar);
-
-    // Pinto el fondo del <li> con ese mismo color
-    item.style.backgroundColor = color;
-
-    // lo meto dentro de la lista para que aparezca en la pagina
-    listaPaleta.appendChild(item);
+    // Lo añado al final de la lista
+    colores.push(color);
   }
 
-  // Muestro el aviso con cuantos colores se generaron
+  // Pinto en la página los colores que acabo de guardar
+  pintarPaleta();
+
+  // Muestro el aviso con cuántos colores se generaron
   mostrarAviso("¡Paleta de " + cantidad + " colores generada!");
 });
 
@@ -120,4 +97,47 @@ function mostrarAviso(mensaje) {
   temporizadorToast = setTimeout(function () {
     toast.textContent = "";
   }, 3000);
+}
+// Pintar en la pagina una tarjeta por cada color guardado en "colores"
+function pintarPaleta() {
+  // Vacio las listas para no repetir tarjetas
+  listaPaleta.innerHTML = "";
+
+  // Recorro los colores guardados, uno por uno
+  for (let i = 0; i < colores.length; i++) {
+    //tomo el color de esta posicion
+    const color = colores[i];
+
+    // Creo un <li> nuevo (todacia no esta en la pagina)
+    const item = document.createElement("li");
+
+    // Creo un boton con el codigo del color, por ejemplo "#3fa2c1"
+    const botonCopiar = document.createElement("button");
+    botonCopiar.type = "button";
+    botonCopiar.textContent = color;
+
+    // para el lector de pantalla: dice que hace el boton, no solo el codigo
+    botonCopiar.setAttribute("aria-label", "Copiar " + color);
+
+    //Al pulsar el boton, copio el codigo del color al portapapeles
+    botonCopiar.addEventListener("click", function () {
+      navigator.clipboard
+        .writeText(color)
+        .then(function () {
+          mostrarAviso("¡" + color + " copiado!");
+        })
+        .catch(function () {
+          mostrarAviso("No se pudo copiar el color");
+        });
+    });
+
+    // Meto el boton dentro de la tarjeta
+    item.appendChild(botonCopiar);
+
+    //Pinto el fondo del <li> con el mismo color
+    item.style.backgroundColor = color;
+
+    //Meto la tarjeta dentro de la lista para que aparezca en la pagina
+    listaPaleta.appendChild(item);
+  }
 }
