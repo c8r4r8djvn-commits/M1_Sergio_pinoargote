@@ -104,7 +104,8 @@ Intenté usar solo lo visto en el módulo. Estas piezas las investigué porque e
     ├── script.js      → lógica e interactividad
     ├── README.md      → este archivo
     └── docs/
-        └── prompts.md → registro de cómo usé la IA para aprender
+        ├── prompts.md → registro de cómo usé la IA para aprender
+        └── capturas/  → imágenes del flujo principal
 
 
 ## 🚀 Cómo usarla en tu computadora
