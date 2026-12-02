@@ -114,6 +114,12 @@ button:hover { background: var(--color-primario-oscuro); }
   justify-content: space-between;
   align-items: center;
   padding: 0.6rem;
+  transition: flex-grow 0.3s;
+}
+
+/* al pasar el raron, la franja crece el doble que las demas */
+#paleta li:hover {
+  flex-grow: 2;
 }
 
 /* Etiqueta blanca con el código: se lee bien sobre cualquier color */
@@ -125,6 +131,7 @@ button:hover { background: var(--color-primario-oscuro); }
   font-weight: 600;
   border-radius: var(--radio);
   text-align: center;
+  transition: background-color 0.3s ease;
 }
 
 /* Al pasar el ratón por encima, la etiqueta se oscurece un poco */
