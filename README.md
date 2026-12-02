@@ -4,9 +4,25 @@ Aplicación web para generar paletas de colores aleatorias de forma rápida.
 Creada como MVP para **Colorfly Studio**, una agencia de branding que necesita
 acelerar las propuestas visuales iniciales para sus clientes.
 
-🔗 **Ver la app en vivo:** [pendiente, se publicará con GitHub Pages]
+🔗 **Ver la app en vivo:** [sergiopinoargote.github.io/M1_Sergio_pinoargote](https://sergiopinoargote.github.io/M1_Sergio_pinoargote/)
 
+## 📸 Capturas
 
+**Página al abrir** (iPad, portátil y iPhone)
+
+![Página inicial en tres pantallas](docs/capturas/01-pagina-inicial.png)
+
+**Paleta generada con dos colores bloqueados** (el candado negro marca los bloqueados)
+
+![Paleta con colores bloqueados](docs/capturas/02-paleta-con-bloqueos.png)
+
+**Al pulsar un código se copia y aparece el aviso**
+
+![Aviso de color copiado](docs/capturas/03-color-copiado.png)
+
+**Diseño adaptado a cada pantalla**
+
+![La paleta en tres tamaños de pantalla](docs/capturas/04-responsive-tres-pantallas.png)
 
 ## ✨ Funcionalidades
 
@@ -15,6 +31,14 @@ acelerar las propuestas visuales iniciales para sus clientes.
 - [x] Elegir el formato del código: HEX o HSL
 - [x] Mostrar cada color con su código
 - [x] Aviso (toast) al generar una paleta
+
+### Extras
+
+- [x] Copiar el código al pulsar la etiqueta de un color, con aviso de confirmación
+- [x] Bloquear colores con un candado: se mantienen al generar una paleta nueva
+- [x] Animaciones sutiles: las franjas giran al aparecer y crecen al pasar el ratón
+- [x] Mejoras visuales: diseño minimalista y franjas horizontales que se adaptan a celular, tablet y ordenador
+- [ ] Guardar paletas en el navegador (localStorage)
 
 
 
@@ -26,23 +50,50 @@ acelerar las propuestas visuales iniciales para sus clientes.
 - **Git y GitHub** para el control de versiones
 - **GitHub Pages** para publicarla
 
-
-
 ## ♿ Accesibilidad
 
 - Cada selector tiene un `<label>` conectado (`for` / `id`).
 - Etiquetas semánticas: `<header>`, `<main>`, `<section>` y `<footer>`.
 - El aviso usa `aria-live="polite"` para que los lectores de pantalla lo lean.
-- El foco del teclado se ve con `:focus-visible` (anillo azul al pulsar Tab).
-- Contraste revisado (WCAG AA): texto 14:1, botón 7.9:1, bordes de controles 4.5:1.
+- El foco del teclado se ve con `:focus` (anillo negro al pulsar Tab).
+- Cada botón de la paleta tiene `aria-label` ("Copiar #3fa2c1", "Bloquear #3fa2c1") para que el lector de pantalla diga qué hace, no solo el código.
+- Contraste revisado (WCAG AA): texto 17:1, botón 17.7:1, textos grises 4.6:1, bordes de los selectores 4.6:1.
 
 ## 🧠 Decisiones técnicas
 
-- **Variables CSS (`:root`):** puse los colores como variables para no repetirlos en cada regla
-- **`box-sizing: border-box`:** con esto el padding no agranda los elementos.
-- **Flexbox en el formulario:** pone los controles en fila y los baja de línea si no caben.
-- **`system-ui` como tipografía:** no descarga nada y se lee bien.
+### Diseño (CSS)
+
+- **Variables CSS (`:root`):** todos los colores y el radio están en variables. En el rediseño cambié 6 valores y cambió toda la página.
+- **`box-sizing: border-box`:** el padding no agranda los elementos.
+- **Flexbox en todo:** el formulario y la cabecera en fila (con `flex-wrap` para el celular), la paleta en columna y cada franja en fila con `justify-content: space-between` (código a la izquierda, candado a la derecha).
+- **Franjas horizontales con `height: 70vh`:** la paleta ocupa el 70% del alto de la pantalla y cada franja se reparte el espacio con `flex: 1`. Así caben 6, 8 o 9 colores en celular, tablet y ordenador sin media queries.
+- **Una sola tipografía (Bricolage Grotesque, de Google Fonts):** cargada con `preconnect` para que llegue antes. El logo usa el grosor 800.
+- **Etiquetas con `rgba(255, 255, 255, 0.85)`:** blancas pero un poco transparentes, para que se lean sobre cualquier color sin tapar la franja.
+- **Cápsulas con `--radio: 999px`:** botones y etiquetas redondeados al máximo; la paleta usa su propio radio de 20px.
 - **Sin estilos inline:** todo el diseño vive en `style.css`.
+
+### Lógica (JavaScript)
+
+- **Un array de objetos `colores`:** cada color es `{ codigo, bloqueado, nuevo }`. Así la paleta se recuerda entre clics y los colores bloqueados pasan tal cual a la paleta nueva.
+- **Una sola función `pintarPaleta()`:** dibuja la paleta a partir del array. Se usa al generar y al pulsar un candado, sin repetir código.
+- **HEX desde un array de 16 dígitos:** elijo 6 al azar con `Math.floor(Math.random() * 16)`.
+- **HSL con rangos:** saturación entre 40% y 90% y luminosidad entre 30% y 80%, para evitar grises apagados y colores casi negros o casi blancos.
+- **`let` en los bucles:** cada vuelta guarda su propio `i` y su `color`, por eso cada botón copia o bloquea su color y no el último.
+- **La propiedad `nuevo`:** marca los colores recién creados para que solo ellos giren. Los bloqueados no giran, y pulsar un candado tampoco.
+- **El hover hace crecer la franja:** por eso conviene esperar un instante antes de pulsar la etiqueta, para que no se mueva al hacer clic.
+
+### Lo que usé y no vimos en clase
+
+Intenté usar solo lo visto en el módulo. Estas piezas las investigué porque el proyecto las necesitaba:
+
+| Qué | Para qué |
+|---|---|
+| `evento.preventDefault()` | Evita que el formulario recargue la página al pulsar "Generar paleta". |
+| `Number()` | El `<select>` da el valor como texto (`"6"`) y lo paso a número para el bucle. |
+| `setTimeout` / `clearTimeout` | Borran el aviso a los 3 segundos y cancelan el anterior si llega otro. |
+| `navigator.clipboard.writeText()` con `.then` / `.catch` | Copia el código al portapapeles y muestra un aviso si sale bien o si falla. |
+| `role="status"`, `aria-live`, `aria-label` | Accesibilidad: el lector de pantalla lee el aviso y sabe qué hace cada botón. |
+| `@keyframes`, `animation`, `rotateX` | La animación de giro. La L2 la propone como desafío opcional ("investiga @keyframes"). |
 
 
 ## 📁 Estructura del proyecto
@@ -58,16 +109,23 @@ acelerar las propuestas visuales iniciales para sus clientes.
 
 ## 🚀 Cómo usarla en tu computadora
 
-1. Descarga o clona este repositorio.
-2. Abre el archivo `index.html` en tu navegador.
+1. Clona este repositorio:
+`git clone https://github.com/sergiopinoargote/M1_Sergio_pinoargote.git`
+2. Abre la carpeta en VS Code.
+3. Haz clic derecho sobre `index.html` → **Open with Live Server**.
 
-No hace falta instalar nada.
+No hace falta instalar nada más.
 
-### Extras
-- [x] Copiar el código al hacer clic en un color
-- [x] Bloquear colores
-- [ ] Guardar paletas en el navegador (localStorage)
+> Si abres `index.html` con doble clic (dirección `file:///`), todo funciona menos copiar el color: el navegador solo permite usar el portapapeles en páginas servidas por `http` o `https`.
 
+## 🌐 Cómo la publiqué (GitHub Pages)
+
+1. Subí el código a GitHub con `git push`.
+2. En el repositorio: **Settings → Pages**.
+3. En **Build and deployment**, elegí **Deploy from a branch**, la rama **`main`** y la carpeta **`/ (root)`**, y pulsé **Save**.
+4. A los 2–3 minutos apareció el mensaje **"Your site is live at…"** con la URL.
+
+Cada `git push` a `main` vuelve a publicar la página sola en 1–2 minutos.
 
 ## 🤖 Uso de IA
 
@@ -75,8 +133,6 @@ Usé Claude como **tutor**: le pedí que me explicara cada paso con lenguaje
 sencillo en vez de darme el código hecho. Escribí el código yo mismo y lo
 comenté con mis palabras. El detalle de los prompts y de lo que aprendí está en
 [docs/prompts.md](docs/prompts.md).
-
-
 
 ## 👤 Autor
 
