@@ -94,24 +94,25 @@ button:hover { background: var(--color-primario-oscuro); }
 #toast:empty {
   display: none;
 }
-/* 9. Paleta en cuadrícula de tarjetas */
+/* 9. Paleta en franjas verticales  */
 #paleta {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 1rem;
+  display: flex;
+  height: 280px;
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* Cada color es una tarjeta */
+/* Cada color es una tarjeta vertical */
 #paleta li {
-  height: 160px;
-  border-radius: var(--radio);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  flex: 1;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column-reverse;
   justify-content: space-between;
+  align-items: center;
   padding: 0.6rem;
 }
 
@@ -123,6 +124,7 @@ button:hover { background: var(--color-primario-oscuro); }
   font-size: 0.800rem;
   font-weight: 600;
   border-radius: var(--radio);
+  text-align: center;
 }
 
 /* Al pasar el ratón por encima, la etiqueta se oscurece un poco */
@@ -130,13 +132,13 @@ button:hover { background: var(--color-primario-oscuro); }
   background: #e5e7eb; 
 }
 
-/* El candado el el ultimo boton de la tarjeta: va arriba a la derecha */
-#paleta li button:last-child {
-  align-self: flex-start;
-}
-
 /* 10. tarjeta bloqueada: un marco alrededor para que se distinga */
 #paleta li.bloqueado {
   outline: 4px solid var(--color-texto);
   outline-offset: -3px;
+}
+
+/* Mientras no hay colores, la barra de la paleta no se muestra */
+/* #paleta:empty {
+  display: none;
 }
