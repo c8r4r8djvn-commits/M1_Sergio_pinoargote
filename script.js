@@ -58,7 +58,7 @@ formulario.addEventListener("submit", function (evento) {
       }
 
       // Lo guardo como objeto: su codigo y que empieza sin bloquear
-      nuevosColores.push({ codigo: codigo, bloqueado: false });
+      nuevosColores.push({ codigo: codigo, bloqueado: false, nuevo: true });
     }
   }
   // La paleta nueva pasa a ser la paleta actual
@@ -130,6 +130,12 @@ function pintarPaleta() {
 
     // Creo un <li> nuevo (todacia no esta en la pagina)
     const item = document.createElement("li");
+    
+    // Si el color acaba de generarse, le pongo la clase para que gire (solo una vez)
+    if (colores[i].nuevo) {
+      item.classList.add("nuevo");
+      colores[i].nuevo = false;
+    }
 
     // Creo un boton con el codigo del color, por ejemplo "#3fa2c1"
     const botonCopiar = document.createElement("button");
