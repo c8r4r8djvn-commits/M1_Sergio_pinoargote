@@ -4,7 +4,7 @@ Aplicación web para generar paletas de colores aleatorias de forma rápida.
 Creada como MVP para **Colorfly Studio**, una agencia de branding que necesita
 acelerar las propuestas visuales iniciales para sus clientes.
 
-🔗 **Ver la app en vivo:** [sergiopinoargote.github.io/M1_Sergio_pinoargote](https://sergiopinoargote.github.io/M1_Sergio_pinoargote/)
+🔗 **Ver la app en vivo:** [sergiopinoargote.github.io/ProyectoM1_Sergio_pinoargote](https://sergiopinoargote.github.io/ProyectoM1_Sergio_pinoargote/)
 
 ## 📸 Capturas
 
@@ -98,7 +98,7 @@ Intenté usar solo lo visto en el módulo. Estas piezas las investigué porque e
 
 ## 📁 Estructura del proyecto
 
-    M1_Sergio_pinoargote/
+    ProyectoM1_Sergio_pinoargote/
     ├── index.html     → estructura de la página
     ├── style.css      → diseño
     ├── script.js      → lógica e interactividad
@@ -111,7 +111,7 @@ Intenté usar solo lo visto en el módulo. Estas piezas las investigué porque e
 ## 🚀 Cómo usarla en tu computadora
 
 1. Clona este repositorio:
-`git clone https://github.com/sergiopinoargote/M1_Sergio_pinoargote.git`
+`git clone https://github.com/sergiopinoargote/ProyectoM1_Sergio_pinoargote.git`
 2. Abre la carpeta en VS Code.
 3. Haz clic derecho sobre `index.html` → **Open with Live Server**.
 
@@ -127,6 +127,12 @@ No hace falta instalar nada más.
 4. A los 2–3 minutos apareció el mensaje **"Your site is live at…"** con la URL.
 
 Cada `git push` a `main` vuelve a publicar la página sola en 1–2 minutos.
+
+## 🔮 Próximas mejoras
+
+- Guardar la última paleta en el navegador con `localStorage`, para no perderla al recargar.
+- Que al pasar el ratón la franja no mueva el botón de copiar.
+- Copiar también desde toda la franja, no solo desde la etiqueta.
 
 ## 🤖 Uso de IA
 
