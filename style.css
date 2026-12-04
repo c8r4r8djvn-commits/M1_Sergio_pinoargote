@@ -146,7 +146,7 @@ main h2 {
 #toast:empty {
   display: none;
 }
-/* 9. Paleta en franjas verticales  */
+/* 9. Paleta en franjas horizontales */
 #paleta {
   list-style: none;
   margin: 0;
@@ -159,7 +159,7 @@ main h2 {
   box-shadow: 0 8px 40px rgba(124, 58, 237, 0.3);
 }
 
-/* Cada color es una tarjeta vertical */
+/* Cada color es una franja horizontal */
 #paleta li {
   flex: 1;
   display: flex;

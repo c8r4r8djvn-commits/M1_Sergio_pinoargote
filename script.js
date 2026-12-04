@@ -53,7 +53,7 @@ formulario.addEventListener("submit", function (evento) {
   // preparo una lista nueva para la paleta que voy a crear
   const nuevosColores = [];
 
-  // Creo tantos colores como elegio el usuario
+  // Creo tantos colores como eligio el usuario
   for (let i = 0; i < cantidad; i++) {
     //Miro que color habia antes en esta misma posicion (puede que ninguno)
     const anterior = colores[i];
@@ -149,10 +149,10 @@ function pintarPaleta() {
     //tomo el color de esta posicion
     const color = colores[i].codigo;
 
-    // Creo un <li> nuevo (todacia no esta en la pagina)
+    // Creo un <li> nuevo (todavia no esta en la pagina)
     const item = document.createElement("li");
     
-    // Si el color acaba de generarse, le pongo la clase para que gire (solo una vez)
+    // Si el color acaba de generarse, le pongo la clase para que aparezca con el fundido (solo una vez)
     if (colores[i].nuevo) {
       item.classList.add("nuevo");
       colores[i].nuevo = false;
