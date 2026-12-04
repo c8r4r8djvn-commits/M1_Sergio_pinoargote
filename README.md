@@ -36,7 +36,7 @@ acelerar las propuestas visuales iniciales para sus clientes.
 
 - [x] Copiar el código al pulsar la etiqueta de un color, con aviso de confirmación
 - [x] Bloquear colores con un candado: se mantienen al generar una paleta nueva
-- [x] Animaciones sutiles: las franjas giran al aparecer y crecen al pasar el ratón
+- [x] Animaciones sutiles: los colores nuevos aparecen con un fundido y las franjas crecen al pasar el ratón
 - [x] Mejoras visuales: diseño minimalista con un degradado rosa → violeta como color de marca, y franjas horizontales que se adaptan a celular, tablet y ordenador
 - [ ] Guardar paletas en el navegador (localStorage)
 
@@ -80,7 +80,7 @@ acelerar las propuestas visuales iniciales para sus clientes.
 - **HEX desde un array de 16 dígitos:** elijo 6 al azar con `Math.floor(Math.random() * 16)`.
 - **HSL con rangos:** saturación entre 40% y 90% y luminosidad entre 30% y 80%, para evitar grises apagados y colores casi negros o casi blancos.
 - **`let` en los bucles:** cada vuelta guarda su propio `i` y su `color`, por eso cada botón copia o bloquea su color y no el último.
-- **La propiedad `nuevo`:** marca los colores recién creados para que solo ellos giren. Los bloqueados no giran, y pulsar un candado tampoco.
+- **La propiedad `nuevo`:** marca los colores recién creados para que solo ellos aparezcan con el fundido. Los bloqueados no se animan, y pulsar un candado tampoco.
 - **El hover hace crecer la franja:** por eso conviene esperar un instante antes de pulsar la etiqueta, para que no se mueva al hacer clic.
 
 ### Lo que usé y no vimos en clase
@@ -95,7 +95,7 @@ Intenté usar solo lo visto en el módulo. Estas piezas las investigué porque e
 | `setTimeout` / `clearTimeout` | Borran el aviso a los 3 segundos y cancelan el anterior si llega otro. |
 | `navigator.clipboard.writeText()` con `.then` / `.catch` | Copia el código al portapapeles y muestra un aviso si sale bien o si falla. |
 | `role="status"`, `aria-live`, `aria-label` | Accesibilidad: el lector de pantalla lee el aviso y sabe qué hace cada botón. |
-| `@keyframes`, `animation`, `rotateX` | La animación de giro. La L2 la propone como desafío opcional ("investiga @keyframes"). |
+| `@keyframes`, `animation` | La animación de fundido (con `opacity`, que sí vimos en clase). La L2 la propone como desafío opcional ("investiga @keyframes"). |
 
 ## 📁 Estructura del proyecto
 
