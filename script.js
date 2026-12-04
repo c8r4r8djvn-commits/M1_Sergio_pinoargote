@@ -1,11 +1,35 @@
 // Guardo el formulario en una variable
 const formulario = document.getElementById("controles");
 
-// Guardo el menú de cantidad para saber cuántos colores quiere el usuario
-const selectCantidad = document.getElementById("cantidad");
+// Guardo todos los botones de cantidad y de formato
+const botonesCantidad = document.querySelectorAll(".boton-cantidad");
+const botonesFormato = document.querySelectorAll(".boton-formato");
 
-// Guardo el menú de formato para saber si quiere HEX o HSL
-const selectFormato = document.getElementById("formato");
+// Lo que eligio el usuario (al empezar: 6 colores en Hex)
+let cantidadElegida = 6;
+let formatoElegido = "hex";
+
+// Al pulsar un boton cantidad: quito "activo" a todos, se lo pongo al pulsado y guardo el numero
+botonesCantidad.forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    botonesCantidad.forEach(function (otro) {
+      otro.classList.remove("activo");
+    });
+    boton.classList.add("activo");
+    cantidadElegida = Number(boton.getAttribute("data-cantidad"));
+  });
+});
+
+// Al pulsar un boton formato: quito "activo" a todos, se lo pongo al pulsado y guardo el formato
+botonesFormato.forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    botonesFormato.forEach(function (otro) {
+      otro.classList.remove("activo");
+    });
+    boton.classList.add("activo");
+    formatoElegido = boton.getAttribute("data-formato");
+  });
+});
 
 // Guardo la lista donde se van a mostrar los colores
 const listaPaleta = document.getElementById("paleta");
@@ -23,11 +47,8 @@ let colores = [];
 formulario.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
-  // Leo cuántos colores eligió (viene como texto, "6", y lo paso a número)
-  const cantidad = Number(selectCantidad.value);
-
-  // Leo qué formato eligió: "hex" o "hsl"
-  const formato = selectFormato.value;
+  const cantidad = cantidadElegida;
+  const formato = formatoElegido;
 
   // preparo una lista nueva para la paleta que voy a crear
   const nuevosColores = [];

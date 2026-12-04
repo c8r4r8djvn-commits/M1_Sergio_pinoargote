@@ -1,13 +1,15 @@
 /* 1. Colores y medidas en un solo sitio */
 :root {
-  --color-fondo: #fafafa;
+  --color-fondo: linear-gradient(135deg, #fff1f2 0%, #fdf4ff 50%, #eef2ff 100%);
   --color-texto: #18181b;
-  --color-suave: #71717a;
-  --color-primario: #18181b;
-  --color-primario-oscuro: #3f3f46;
+  --color-suave: #57534e;
+  --color-acento: #db2777;
+  --color-violeta: #7c3aed;
+  --degradado: linear-gradient(135deg, #e11d48 0%, #db2777 50%, #7c3aed 100%);
   --color-borde: #e4e4e7;
   --radio: 999px;
 }
+
 
 /* 2. Reset mínimo */
 *, *::before, *::after {
@@ -21,6 +23,7 @@ body {
   line-height: 1.5;
   background: var(--color-fondo);
   color: var(--color-texto);
+  min-height: 100vh;
 }
 
 /* 4. Header: barra fina, logo a la izquierda y frase a la derecha */
@@ -36,11 +39,13 @@ header {
   border-bottom: 1px solid var(--color-borde);
 }
 header h1 { 
+  color: var(--color-acento);
   margin: 0;
-  font-size: 1.75rem;
+  font-size: clamp(2.5rem, 7vw, 4rem); /* grande en PC, se achica solo en el celular */
   font-weight: 800;
   letter-spacing: -0.03em;
- }
+}
+header h1 span { color: var(--color-violeta); }
 
 header p  { 
   margin: 0;
@@ -62,28 +67,52 @@ main {
   gap: 0.75rem 1rem;
   margin-bottom: 1.5rem;
 }
-label { font-weight: 600; }
-
-select {
-  padding: 0.5rem 0.75rem;
-  font: inherit;
-  color: var(--color-texto);
-  background: #fff;
-  border: 1px solid var(--color-suave);
-  border-radius: var(--radio);
-}
 
 button {
   padding: 0.6rem 1.25rem;
   font: inherit;
   font-weight: 600;
   color: #fff;
-  background: var(--color-primario);
+  background: var(--degradado);
   border: 0;
   border-radius: var(--radio);
   cursor: pointer;
+  box-shadow: 0 8px 20px rgba(219, 39, 119, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-button:hover { background: var(--color-primario-oscuro); }
+/* Al pasar el raton, el boton sube un poquito y su sombra crece */
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(219, 39, 119, 0.4);
+}
+
+/* Grupo de botones de opcion */
+.grupo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.grupo p {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Boton de opcion sin elejir: blanco con borde fino */
+.opcion {
+  color: var(--color-texto);
+  background: #fff;
+  border: 1px solid var(--color-suave);
+  box-shadow: none;
+}
+.opcion:hover { border-color: var(--color-acento); }
+
+/* Boton de elejido: con el degradado (adios al negro) */
+.opcion.activo {
+  color: #fff;
+  background: var(--degradado);
+  border-color: transparent;
+  box-shadow: 0 6px 14px rgba(219, 39, 119, 0.3);
+}
 
 /* Titulo de la paleta: pequeòo y gris, para que la protagonista sea la paleta */
 main h2 {
@@ -95,7 +124,7 @@ main h2 {
 
 /* 7. Foco visible (teclado) */
 :focus {
-  outline: 3px solid var(--color-primario);
+  outline: 3px solid var(--color-acento);
   outline-offset: 3px;
 }
 
@@ -106,7 +135,7 @@ main h2 {
   left: 50%;
   transform: translateX(-50%);
   padding: 0.75rem 1.25rem;
-  background: var(--color-texto);
+  background: var(--degradado);
   color: #fff;
   font-weight: 600;
   border-radius: var(--radio);
@@ -127,6 +156,7 @@ main h2 {
   height: 70vh;
   border-radius: 20px;
   overflow: hidden;
+  box-shadow: 0 8px 40px rgba(124, 58, 237, 0.3);
 }
 
 /* Cada color es una tarjeta vertical */
@@ -154,6 +184,7 @@ main h2 {
   font-weight: 600;
   border-radius: var(--radio);
   text-align: center;
+  box-shadow: none;
   transition: background-color 0.3s ease;
 }
 
@@ -162,9 +193,9 @@ main h2 {
   background: #e5e7eb; 
 }
 
-/* 10. Color bloqueado: su candado se vuelve negro, sin marco alrededor */
+/* 10. Color bloqueado: su candado se pinta con el degradado */
 #paleta li.bloqueado button:last-child {
-  background: var(--color-texto);
+  background: var(--degradado);
 }
 
 /* 11. pie de página centrado,  como el resto */
