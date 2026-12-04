@@ -29,11 +29,16 @@
             <button type="button" class="opcion boton-formato" data-formato="hsl">HSL</button>
         </div>
             <button type="submit">Generar paleta</button>   <!--crea el boton -->
+            <button type="button" id="boton-guardar" class="opcion">Guardar paleta</button>
         </form>
         <!--Seccion donde aparecen los colores-->
         <section aria-labelledby="titulo-paleta">   <!-- Bloque con tema propio: la paleta -->
             <h2 id="titulo-paleta">Tu paleta</h2>    <!-- Subtítulo; su id le da nombre a la sección -->
             <ul id="paleta"></ul>                    <!-- Lista vacía: el JS meterá aquí los colores -->
+        </section>
+        <section aria-labelledby="titulo-guardadas">
+            <h2 id="titulo-guardadas">Paletas guardadas</h2>
+            <ul id="lista-guardadas"></ul>
         </section>
     </main>
     <div id="toast" role="status" aria-live="polite"></div> <!-- Aviso que aparece y se va; aria-live = el lector de pantalla lo lee solo -->

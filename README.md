@@ -36,9 +36,9 @@ acelerar las propuestas visuales iniciales para sus clientes.
 
 - [x] Copiar el código al pulsar la etiqueta de un color, con aviso de confirmación
 - [x] Bloquear colores con un candado: se mantienen al generar una paleta nueva
-- [x] Animaciones sutiles: los colores nuevos aparecen con un fundido y las franjas crecen al pasar el ratón
+- [x] Animaciones sutiles: aparecen con un fundido y crecen al pasar el ratón
 - [x] Mejoras visuales: diseño minimalista con un degradado rosa → violeta como color de marca, y franjas horizontales que se adaptan a celular, tablet y ordenador
-- [ ] Guardar paletas en el navegador (localStorage)
+- [x] Guardar paletas en el navegador (localStorage): siguen ahí al recargar y se pueden borrar una a una
 
 ## 🛠️ Tecnologías
 
@@ -77,6 +77,8 @@ acelerar las propuestas visuales iniciales para sus clientes.
 - **Un array de objetos `colores`:** cada color es `{ codigo, bloqueado, nuevo }`. Así la paleta se recuerda entre clics y los colores bloqueados pasan tal cual a la paleta nueva.
 - **Botones de opción en vez de menús:** cada botón guarda su valor en un atributo `data-` (`data-cantidad="8"`) y JS lo lee con `getAttribute`. Al pulsarlo, quito la clase `activo` a todos y se la pongo solo al pulsado.
 - **Una sola función `pintarPaleta()`:** dibuja la paleta a partir del array. Se usa al generar y al pulsar un candado, sin repetir código.
+- **Paletas guardadas con `localStorage`:** cada paleta es un array de códigos, y todas juntas un array de arrays. Al abrir la página leo el cajón del navegador y `pintarGuardadas()` dibuja cada una como una tira con un bucle dentro de otro (paletas → colores).
+- **Borrar sin métodos nuevos:** para quitar una paleta creo un array nuevo y copio todas menos esa con un `for` y un `if`; luego lo guardo otra vez en el cajón.
 - **HEX desde un array de 16 dígitos:** elijo 6 al azar con `Math.floor(Math.random() * 16)`.
 - **HSL con rangos:** saturación entre 40% y 90% y luminosidad entre 30% y 80%, para evitar grises apagados y colores casi negros o casi blancos.
 - **`let` en los bucles:** cada vuelta guarda su propio `i` y su `color`, por eso cada botón copia o bloquea su color y no el último.
@@ -96,6 +98,8 @@ Intenté usar solo lo visto en el módulo. Estas piezas las investigué porque e
 | `navigator.clipboard.writeText()` con `.then` / `.catch` | Copia el código al portapapeles y muestra un aviso si sale bien o si falla. |
 | `role="status"`, `aria-live`, `aria-label` | Accesibilidad: el lector de pantalla lee el aviso y sabe qué hace cada botón. |
 | `@keyframes`, `animation` | La animación de fundido (con `opacity`, que sí vimos en clase). La L2 la propone como desafío opcional ("investiga @keyframes"). |
+| `localStorage.getItem` / `setItem` | Guardar las paletas en el navegador para que no se pierdan al recargar. En clase solo lo vimos en el panel Application de DevTools. |
+| `JSON.stringify` / `JSON.parse` | `localStorage` solo guarda texto: convierto el array en texto al guardar y el texto en array al leer. |
 
 ## 📁 Estructura del proyecto
 
@@ -130,7 +134,6 @@ Cada `git push` a `main` vuelve a publicar la página sola en 1–2 minutos.
 
 ## 🔮 Próximas mejoras
 
-- Guardar la última paleta en el navegador con `localStorage`, para no perderla al recargar.
 - Que al pasar el ratón la franja no mueva el botón de copiar.
 - Copiar también desde toda la franja, no solo desde la etiqueta.
 - Que el lector de pantalla diga qué opción está elegida (6/8/9, HEX/HSL), por ejemplo con `aria-pressed`.

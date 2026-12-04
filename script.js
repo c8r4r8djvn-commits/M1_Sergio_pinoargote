@@ -43,6 +43,21 @@ let temporizadorToast;
 // Aquí guardo los colores de la paleta actual, para recordarlos entre clics
 let colores = [];
 
+// Guardado el boton de guardar y la lista donde se ven las paletas guardadas
+const botonGuardar = document.getElementById("boton-guardar");
+const listaGuardadas = document.getElementById("lista-guardadas");
+
+// aqui guardo todas las paletas guardadas (cada paleta es un array de codigos)
+let guardadas = [];
+
+// Miro si el cajon del navegador ya habia paletas de otra visita
+const textoguardado = localStorage.getItem("colorfly-paletas");
+
+// Si habia algo, convierto ese texto otra vez en array
+if (textoguardado) {
+  guardadas = JSON.parse(textoguardado);
+}
+
 // Cuando se envíe el formulario, ejecuto esta función
 formulario.addEventListener("submit", function (evento) {
   evento.preventDefault();
@@ -214,4 +229,93 @@ function pintarPaleta() {
     //Meto la tarjeta dentro de la lista para que aparezca en la pagina
     listaPaleta.appendChild(item);
   }
+}
+
+// Dibuja en la pagina todas las paletas guardadas, cada una como una tira de colores
+function pintarGuardadas() {
+  // Vacio la lista para no repetir paletas
+  listaGuardadas.innerHTML = "";
+
+  // Si no hay ninguna guardada, lo digo con un texto
+  if (guardadas.length === 0) {
+    const vacio = document.createElement("li");
+    vacio.textContent = "Todavia no has guardado ninguna paleta.";
+    vacio.classList.add("vacio");
+    listaGuardadas.appendChild(vacio);
+  }
+
+  // Recorro las paletas guardadas, una por una
+  for (let i = 0; i < guardadas.length; i++) {
+    // Creo un <li> para esta paleta: sera la tira
+    const tira = document.createElement("li");
+    tira.classList.add("tira");
+
+    // Recorro los codigos de ESTA paleta y creo un trocito de color por cada uno
+    for (let j = 0; j < guardadas[i].length; j++) {
+      const trocito = document.createElement("span");
+      trocito.style.backgroundColor = guardadas[i][j];
+      tira.appendChild(trocito);
+    }
+
+    // Boton para borrar esta paleta
+    const botonBorrar = document.createElement("button");
+    botonBorrar.textContent = "✕";
+    botonBorrar.setAttribute("aria-label", "Borrar paleta " + (i + 1));
+
+    // Al pulsarlo, borro la paleta que esta en esta posicion
+    botonBorrar.addEventListener("click", function () {
+      borrarPaleta(i);
+    });
+
+    tira.appendChild(botonBorrar);
+
+    // Meto la tira en la lista
+    listaGuardadas.appendChild(tira);
+  }
+}
+
+// Al cargar la pagina, dibujo las paletas que ya habia guardadas
+pintarGuardadas();
+// Al pulsar "Guardar paleta", guardo la paleta actual en el cajon del navegador
+botonGuardar.addEventListener("click", function () {
+  // Si todavia no se ha generado ninguna paleta, aviso y no guardo nada
+  if (colores.length === 0) {
+    mostrarAviso("Primero genera una paleta");
+    return;
+  }
+
+  // Creo un array solo con los codigos de la paleta actual
+  const codigos = [];
+  for (let i = 0; i < colores.length; i++) {
+    codigos.push(colores[i].codigo);
+  }
+
+  // La añado a las paletas guardadas
+  guardadas.push(codigos);
+
+  // Guardo todo en el cajon del navegador (convertido en texto)
+  localStorage.setItem("colorfly-paletas", JSON.stringify(guardadas));
+
+  // Vuelvo a dibujar las paletas guardadas y aviso
+  pintarGuardadas();
+  mostrarAviso("¡Paleta guardada!");
+});
+
+// Borra la paleta guardada que esta en la posicion que le paso
+function borrarPaleta(posicion) {
+  // Creo una lista nueva solo con las paletas que se quedan
+  const quedan = [];
+  for (let i = 0; i < guardadas.length; i++) {
+    if (i !== posicion) {
+      quedan.push(guardadas[i]);
+    }
+  }
+
+  // Las que quedan pasan a ser las guardadas, y lo guardo en el cajon
+  guardadas = quedan;
+  localStorage.setItem("colorfly-paletas", JSON.stringify(guardadas));
+
+  // Vuelvo a dibujar y aviso
+  pintarGuardadas();
+  mostrarAviso("Paleta borrada");
 }

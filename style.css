@@ -198,7 +198,53 @@ main h2 {
   background: var(--degradado);
 }
 
-/* 11. pie de página centrado,  como el resto */
+/*11. Paletas guardadas: cada una en una tira fina de colores */
+#titulo-guardadas {
+  margin-top: 2.5rem;
+}
+
+#lista-guardadas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Cada tira: los colores en fila, con las esquinas redondeadas */
+.tira {
+  display: flex;
+  height: 3rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.2);
+}
+/* Cada  trocito de color ocupa la misma parte de la tira */
+.tira span {
+  flex: 1;
+}
+
+/* Boton de borrar al final de cada tira */
+.tira button {
+  padding: 0 1rem;
+  border-radius: 0;
+  color: var(--color-texto);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: none;
+}
+.tira button:hover {
+  color: #fff;
+  background: var(--degradado);
+  transform: none;
+}
+
+/* Texto cuando todavia no hay paletas guardadas */
+.vacio {
+  color: var(--color-suave);
+}
+
+/* 12. pie de página centrado,  como el resto */
 footer {
   text-align: center;
   padding: 1rem;
