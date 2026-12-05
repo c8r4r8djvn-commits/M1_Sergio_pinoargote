@@ -163,9 +163,9 @@ Desde entonces, cada `git push` a `main` actualiza la página sola en un par de 
 
 Claude fue mi tutor en este proyecto. Le pedía que me explicara cada paso con palabras
 simples en lugar de darme el código listo, y la mayor parte la escribí yo, con comentarios
-a mi manera. No todo, eso sí: cuando me trababa o ya estaba cansado le decía "hazlo tú",
-y Claude corregía errores o movía código que yo había pegado donde no iba. También escribió
-partes de este README e hizo las capturas de la app. Después le pedía que me explicara qué
+a mi manera. No todo, eso sí: en algunos momentos le pedí que hiciera los cambios directamente.
+Corrigió algunos errores, reubicó código que yo había escrito en otro lugar, redactó partes
+de este README e hizo las capturas de la app. Después le pedía que me explicara qué
 había cambiado.
 
 Los prompts y lo que salió de cada uno están en [docs/prompts.md](docs/prompts.md).

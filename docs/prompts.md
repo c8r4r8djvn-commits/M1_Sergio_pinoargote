@@ -1,10 +1,10 @@
 # 🤖 Cómo usé la IA en Colorfly
 
 Trabajé con Claude como tutor. La idea era que me explicara cada paso con palabras simples,
-que yo escribiera el código y que después él lo revisara. Casi siempre fue así. Pero hubo
-momentos en que me trabé o ya estaba cansado y le dije "hazlo tú": ahí Claude corrigió
-errores, movió código que yo había pegado donde no iba, escribió partes del README e hizo
-las capturas de la app. Cuando eso pasaba, le pedía que me explicara el cambio para poder
+que yo escribiera el código y que después él lo revisara. Casi siempre fue así. En algunos
+momentos le pedí que hiciera los cambios directamente: corrigió algunos errores, reubicó código
+que yo había escrito en otro lugar, redactó partes del README e hizo las capturas de la app.
+Cuando eso pasaba, le pedía que me explicara el cambio para poder
 entenderlo y defenderlo.
 
 Estos son los prompts que más me sirvieron, en el orden en que los usé.
