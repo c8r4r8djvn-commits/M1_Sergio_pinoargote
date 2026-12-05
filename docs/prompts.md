@@ -116,7 +116,7 @@ Le pedí ayuda para buscar las capturas nuevas, pero en mi computadora no había
 actual. Le dije que las hiciera él, y Claude sacó las 4 de `docs/capturas/` con un navegador automático
 sobre la demo publicada. En esa misma revisión corrigió comentarios que habían quedado viejos: todavía
 hablaban de "girar" y de "franjas verticales".
- Las imágenes ia-04, ia-05 e ia-06 también las armó Claude con el texto real de nuestras conversaciones, porque esos mensajes ya no se veían en pantalla.
+Las capturas de conversación de los puntos 11, 13 y 15 también las armó Claude con el texto real de nuestras conversaciones, porque esos mensajes ya no se veían en pantalla.
 
 ## 15. Guardar y borrar paletas
 
