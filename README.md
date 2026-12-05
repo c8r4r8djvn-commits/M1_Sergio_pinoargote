@@ -116,6 +116,10 @@ Traté de quedarme con lo que vimos en el módulo. Estas piezas las tuve que inv
 | `@keyframes`, `animation` | El fundido de los colores nuevos (la `opacity` sí la vimos en clase). La L2 lo deja como desafío opcional: "investiga @keyframes". |
 | `localStorage.getItem` / `setItem` | Guardar las paletas en el navegador. En clase solo lo vimos de pasada, en el panel Application de DevTools. |
 | `JSON.stringify` / `JSON.parse` | `localStorage` solo guarda texto, así que convierto el array en texto al guardar y lo devuelvo a array al leer. |
+| `!==` | En clase usamos `===` ("es igual"). Para borrar una paleta necesitaba lo contrario, "es distinto": copio todas las paletas cuya posición no es la que quiero quitar. |
+| `transform: translateX(-50%)` | Centrar el aviso abajo. Con `left: 50%` su borde izquierdo queda en el medio, y esto lo mueve hacia atrás la mitad de su propio ancho. |
+| `outline-offset` | Separar un poco el anillo de foco del botón, para que se vea mejor al navegar con Tab. |
+| `font: inherit` | Los botones no usan la fuente de la página por defecto. Con esto heredan Bricolage Grotesque, como el resto del texto. |
 
 ## Estructura del proyecto
 
