@@ -113,7 +113,7 @@ me lo explicó. Lo escribí yo, con algunos cambios para entenderlo a mi manera:
 ## 14. Las capturas
 
 Le pedí ayuda para buscar las capturas nuevas, pero en mi computadora no había ninguna con el diseño
-actual. Le dije que las hiciera él, y Claude sacó las 4 de `docs/capturas/` con un navegador automático
+actual. Le dije que las hiciera él, y Claude sacó las de la app, en `docs/capturas/`, con un navegador automático
 sobre la demo publicada. En esa misma revisión corrigió comentarios que habían quedado viejos: todavía
 hablaban de "girar" y de "franjas verticales".
 Las capturas de conversación de los puntos 11, 13 y 15 también las armó Claude con el texto real de nuestras conversaciones, porque esos mensajes ya no se veían en pantalla.
