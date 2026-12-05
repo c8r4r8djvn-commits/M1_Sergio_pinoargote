@@ -56,7 +56,7 @@ grande que la de mi computadora. Antes de tocar el código medimos las dos versi
 idénticas: el culpable era el zoom de Safari al 150% en Live Server. De paso aprendí que el
 navegador guarda el CSS en caché unos minutos.
 
-![Comparación de medidas: la página publicada y la local son idénticas](capturas/ia-01-zoom.png)
+![Comparación de medidas: la página publicada y la local son idénticas](capturas/01-zoom.png)
 
 ## 8. Que se viera bien en el celular
 
@@ -71,7 +71,7 @@ la franja en diagonal, dejaba un hueco y ponía el texto al revés. Lo descarté
 que las franjas giraran al generar, con `@keyframes` (más adelante cambié ese giro por un fundido,
 ver el punto 13). Lección: no todo lo que encuentro sirve para mi diseño, hay que probarlo primero.
 
-![Explicación de por qué no usar transform: matrix](capturas/ia-02-matrix.png)
+![Explicación de por qué no usar transform: matrix](capturas/02-matrix.png)
 
 ## 10. Un diseño más moderno
 
@@ -80,7 +80,7 @@ fuente de Google Fonts, colores neutros y etiquetas en forma de cápsula. Casi t
 cambiando variables de `:root`, y ahí vi para qué sirven de verdad. También revisamos el contraste;
 el borde de los selectores no llegaba al mínimo y lo corregí.
 
-![Propuesta del rediseño minimalista](capturas/ia-03-rediseno.png)
+![Propuesta del rediseño minimalista](capturas/03-rediseno.png)
 
 ## 11. Botones en vez de menús
 
@@ -91,6 +91,7 @@ visibles, no menús desplegables. Cada botón guarda su valor en un atributo `da
 Mi primer intento tenía varios errores: un `>` que faltaba, una clase mal escrita y el submit que
 seguía buscando los menús viejos. Claude me los señaló y los corregí yo. Lo que no sabía es que un
 botón dentro de un formulario lo envía por defecto, por eso los de opción llevan `type="button"`.
+![Extracto de la conversación: pasar los menús a botones](capturas/04-botones.png)
 
 ## 12. Más color
 
@@ -107,6 +108,7 @@ de los botones de opción: el borde gris claro daba 1.3:1, casi invisible, y lo 
 Cuando cambiaba la paleta parecía que daba vueltas, y no me gustaba. Le pregunté qué era un fundido y
 me lo explicó. Lo escribí yo, con algunos cambios para entenderlo a mi manera: el color nuevo pasa de
 `opacity: 0` a `opacity: 1`. Es más simple que el giro y se ve mejor.
+![Extracto de la conversación: qué es un fundido](capturas/05-fundido.png)
 
 ## 14. Las capturas
 
@@ -114,6 +116,7 @@ Le pedí ayuda para buscar las capturas nuevas, pero en mi computadora no había
 actual. Le dije que las hiciera él, y Claude sacó las 4 de `docs/capturas/` con un navegador automático
 sobre la demo publicada. En esa misma revisión corrigió comentarios que habían quedado viejos: todavía
 hablaban de "girar" y de "franjas verticales".
+ Las imágenes ia-04, ia-05 e ia-06 también las armó Claude con el texto real de nuestras conversaciones, porque esos mensajes ya no se veían en pantalla.
 
 ## 15. Guardar y borrar paletas
 
@@ -128,6 +131,7 @@ Lo nuevo para mí fue que `localStorage` solo guarda texto: por eso uso `JSON.st
 `JSON.parse` al leer. También usé por primera vez un bucle dentro de otro, uno para las paletas y otro
 para sus colores. Y para borrar no necesité nada raro: copio a un array nuevo todas las paletas menos la
 que quiero quitar.
+![Extracto de la conversación: localStorage y JSON](capturas/06-localstorage.png)
 
 ## 16. Una revisión final
 

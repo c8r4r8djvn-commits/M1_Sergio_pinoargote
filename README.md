@@ -20,6 +20,10 @@ Al tocar un código se copia y sale el aviso:
 
 ![Aviso de color copiado](docs/capturas/03-color-copiado.png)
 
+Las paletas que guardo quedan abajo, cada una como una tira de colores con su ✕ para borrarla:
+
+![Paletas guardadas en el navegador](docs/capturas/05-paletas-guardadas.png)
+
 Y con paletas generadas en las tres pantallas:
 
 ![La paleta en tres tamaños de pantalla](docs/capturas/04-responsive-tres-pantallas.png)

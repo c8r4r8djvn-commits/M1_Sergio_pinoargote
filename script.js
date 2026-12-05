@@ -239,7 +239,7 @@ function pintarGuardadas() {
   // Si no hay ninguna guardada, lo digo con un texto
   if (guardadas.length === 0) {
     const vacio = document.createElement("li");
-    vacio.textContent = "Todavia no has guardado ninguna paleta.";
+    vacio.textContent = "Todavía no has guardado ninguna paleta.";
     vacio.classList.add("vacio");
     listaGuardadas.appendChild(vacio);
   }
